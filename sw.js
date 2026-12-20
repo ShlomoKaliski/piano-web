@@ -1,9 +1,9 @@
 // Offline shell. Same-origin GETs: pages try the network first (fresh deploys), assets are cache-first and refreshed in the background.
 // Requests to other origins (the Apps Script server) are never touched.
-const CACHE = "piano-trainer-v1";
+const CACHE = "piano-trainer-v2";
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./manifest.json", "./icon.png"])).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./manifest.json", "./icon.png", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
